@@ -2,6 +2,7 @@ package pt.iscte.poo.game;
 
 import java.awt.event.KeyEvent;
 import java.io.File;
+import java.io.FileNotFoundException;
 
 import objects.Baba;
 import pt.iscte.poo.gui.ImageGUI;
@@ -10,15 +11,19 @@ import pt.iscte.poo.observer.Observer;
 import pt.iscte.poo.utils.Direction;
 
 public class GameEngine implements Observer {
-
+    
     private static GameEngine INSTANCE = new GameEngine();
     private static final String ROOMS_DIRECTORY = "rooms";
-
+    private int moves = 0;
     private Room currentRoom;
     private int lastTickProcessed = 0;
 
     private GameEngine() {
-        currentRoom = Room.readRoom(new File(ROOMS_DIRECTORY + "/room0.txt"));
+        try {
+            currentRoom = Room.readRoom(new File(ROOMS_DIRECTORY + "/room1.txt"));
+        } catch (FileNotFoundException e) {
+            throw new IllegalStateException("Nivel nao encontrado: " + e.getMessage());
+        }
         updateGUI();
     }
 
@@ -30,13 +35,21 @@ public class GameEngine implements Observer {
     public void update(Observed source) {
 
         if (ImageGUI.getInstance().wasKeyPressed()) {
+
             int k = ImageGUI.getInstance().keyPressed();
 
             if (k == KeyEvent.VK_LEFT || k == KeyEvent.VK_RIGHT || k == KeyEvent.VK_UP || k == KeyEvent.VK_DOWN) {
                 Direction d = Direction.directionFor(k);
-                getPlayer().move(d);
+                getPlayer().move(d, currentRoom);
                 updateGUI();
             }
+
+            Direction d = Direction.directionFor(k);
+            if (getPlayer().move(d, currentRoom)) {
+                moves++;
+                updateStatus();
+            }
+            updateGUI();
         }
         int t = ImageGUI.getInstance().getTicks();
         while (lastTickProcessed < t) {
@@ -55,7 +68,10 @@ public class GameEngine implements Observer {
             ImageGUI.getInstance().addImages(currentRoom.getObjects());
         }
     }
-
+ 
+    private void updateStatus() {
+        ImageGUI.getInstance().setStatusMessage("Nivel: " + currentRoom.getName() + " | Movimentos: " + moves);
+    }   
 
     public Baba getPlayer() {
         return currentRoom.getPlayer();

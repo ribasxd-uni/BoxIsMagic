@@ -1,18 +1,16 @@
 package objects;
 
-import pt.iscte.poo.gui.ImageTile;
+import pt.iscte.poo.game.Room;
 import pt.iscte.poo.utils.Direction;
 import pt.iscte.poo.utils.Point2D;
 
-import java.util.Random;
+/** Personagem controlada pelo jogador. */
+public class Baba extends GameElement {
 
-public class Baba implements ImageTile {
-
-    private Point2D position;
     private String direction = "r";
 
     public Baba(Point2D position) {
-        this.position = position;
+        super(position, "baba", 25);
     }
 
     @Override
@@ -20,18 +18,18 @@ public class Baba implements ImageTile {
         return "baba-" + direction;
     }
 
-    @Override
-    public Point2D getPosition() {
-        return position;
-    }
-
-    @Override
-    public int getLayer() {
-        return 25;
-    }
-
-    public void move(Direction d) {
-        Random rand = new Random();
-        position = new Point2D(rand.nextInt(10), rand.nextInt(10));
+    public boolean move(Direction d, Room room) {
+        switch (d) {
+            case UP:    direction = "u"; break;
+            case DOWN:  direction = "d"; break;
+            case LEFT:  direction = "l"; break;
+            case RIGHT: direction = "r"; break;
+        }
+        Point2D next = getPosition().plus(d.asVector());
+        if (room.canEnter(next)) {
+            setPosition(next);
+            return true;
+        }
+        return false;
     }
 }

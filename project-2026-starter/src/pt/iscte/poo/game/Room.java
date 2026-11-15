@@ -1,11 +1,15 @@
 package pt.iscte.poo.game;
 
 import java.io.File;
+import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Scanner;
 
 import objects.Baba;
 import objects.Dirt;
+import objects.GameElement;
+import objects.Wall;
 import pt.iscte.poo.gui.ImageTile;
 import pt.iscte.poo.utils.Point2D;
 
@@ -14,6 +18,8 @@ public class Room {
     private List<ImageTile> objects;
     private String roomName;
     private Baba player;
+    private int cols;
+    private int rows;
 
     public Room() {
         objects = new ArrayList<>();
@@ -35,25 +41,90 @@ public class Room {
         return objects;
     }
 
-    public static Room readRoom(File f) {
+    public Baba getPlayer() {
+        return player;
+    }
+
+    public boolean isInside(Point2D p) {
+        return p.getX() >= 0 && p.getX() < cols && p.getY() >= 0 && p.getY() < rows;
+    }
+
+
+    public boolean canEnter(Point2D p) {
+        if (!isInside(p))
+            return false;
+        for (ImageTile t : objects) {
+            if (t instanceof GameElement && t.getPosition().equals(p)
+                    && !((GameElement) t).isTraversable())
+                return false;
+        }
+        return true;
+    }
+
+    /**
+     * Lê um ficheiro de nivel e cria uma Room correspondente
+     * @param f ficheiro do nivel
+     * @throws FileNotFoundException se o ficheiro nao existir
+     */
+    public static Room readRoom(File f) throws FileNotFoundException {
         Room r = new Room();
         r.setName(f.getName());
 
-        for (int i = 0; i <= 10; i++) {
-            ImageTile dirt = new Dirt(new Point2D(i, i));
-            r.addObject(dirt);
-            ImageTile dirt2 = new Dirt(new Point2D(10 - i, i));
-            r.addObject(dirt2);
+        try (Scanner sc = new Scanner(f)) {
+
+            String[] dims = sc.nextLine().split(",");
+            r.cols = Integer.parseInt(dims[0].trim());
+            r.rows = Integer.parseInt(dims[1].trim());
+
+
+            for (int y = 0; y < r.rows; y++)
+                for (int x = 0; x < r.cols; x++)
+                    r.addObject(new Dirt(new Point2D(x, y)));
+
+
+            for (int y = 0; y < r.rows; y++) {
+                String line = sc.nextLine();
+                for (int x = 0; x < r.cols; x++) {
+                    char c = x < line.length() ? line.charAt(x) : ' ';
+                    r.addMapElement(c, new Point2D(x, y));
+                }
+            }
+
+
+            while (sc.hasNextLine()) {
+                String line = sc.nextLine().trim();
+                if (line.isEmpty())
+                    continue;
+                String[] p = line.split(",");
+                Point2D pos = new Point2D(Integer.parseInt(p[1].trim()), Integer.parseInt(p[2].trim()));
+                r.addNamedObject(p[0].trim(), pos);
+            }
         }
-
-        Baba baba = new Baba(new Point2D(5, 5));
-        r.addObject(baba);
-
-        r.player = baba;
         return r;
     }
 
-    public Baba getPlayer() {
-        return player;
+
+    private void addMapElement(char c, Point2D pos) {
+        switch (c) {
+            case 'X':
+                addObject(new Wall(pos));
+                break;
+
+            default:
+                break;
+        }
+    }
+
+
+    private void addNamedObject(String name, Point2D pos) {
+        switch (name) {
+            case "baba":
+                player = new Baba(pos);
+                addObject(player);
+                break;
+
+            default:
+                break;
+        }
     }
 }
