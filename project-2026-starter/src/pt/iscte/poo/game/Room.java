@@ -7,8 +7,11 @@ import java.util.List;
 import java.util.Scanner;
 
 import objects.Baba;
+import objects.CrackedWall;
 import objects.Dirt;
 import objects.GameElement;
+import objects.Grass;
+import objects.Hole;
 import objects.Wall;
 import pt.iscte.poo.gui.ImageTile;
 import pt.iscte.poo.utils.Point2D;
@@ -109,7 +112,15 @@ public class Room {
             case 'X':
                 addObject(new Wall(pos));
                 break;
-
+            case 'x':
+                addObject(new CrackedWall(pos));
+                break;
+            case 'H':
+                addObject(new Hole(pos));
+                break;
+            case 'G':
+                addObject(new Grass(pos));
+                break;
             default:
                 break;
         }
