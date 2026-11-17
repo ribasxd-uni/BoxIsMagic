@@ -40,15 +40,12 @@ public class GameEngine implements Observer {
 
             if (k == KeyEvent.VK_LEFT || k == KeyEvent.VK_RIGHT || k == KeyEvent.VK_UP || k == KeyEvent.VK_DOWN) {
                 Direction d = Direction.directionFor(k);
-                getPlayer().move(d, currentRoom);
-                updateGUI();
+                if (getPlayer().move(d, currentRoom)) {
+                    moves++;
+                    updateStatus();
+                }
             }
 
-            Direction d = Direction.directionFor(k);
-            if (getPlayer().move(d, currentRoom)) {
-                moves++;
-                updateStatus();
-            }
             updateGUI();
         }
         int t = ImageGUI.getInstance().getTicks();

@@ -118,7 +118,7 @@ public class Room {
             case 'H':
                 addObject(new Hole(pos));
                 break;
-            case 'G':
+            case 'g':
                 addObject(new Grass(pos));
                 break;
             default:
