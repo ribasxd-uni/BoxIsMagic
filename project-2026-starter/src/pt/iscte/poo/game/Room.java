@@ -6,14 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
-import objects.Baba;
-import objects.Box;
-import objects.CrackedWall;
-import objects.Dirt;
-import objects.GameElement;
-import objects.Grass;
-import objects.Hole;
-import objects.Wall;
+import objects.*;
 import pt.iscte.poo.gui.ImageTile;
 import pt.iscte.poo.utils.Point2D;
 
@@ -122,9 +115,7 @@ public class Room {
             case 'g':
                 addObject(new Grass(pos));
                 break;
-            case 'b':
-                addObject(new Box(pos));
-                break;
+
             default:
                 break;
         }
@@ -136,6 +127,33 @@ public class Room {
             case "baba":
                 player = new Baba(pos);
                 addObject(player);
+                break;
+            case "box":
+                addObject(new Box(pos));
+                break;
+            case "bomb":
+                addObject(new Bomb(pos));
+                break;
+            case "rock":
+                addObject(new Rock(pos));
+                break;
+            case "flag":
+                addObject(new Flag(pos));
+                break;
+            case "wordBox":
+                addObject(new Word(pos, "box"));
+                break;
+            case "wordIs":
+                addObject(new Word(pos, "is"));
+                break;
+            case "wordWin":
+                addObject(new Word(pos, "win"));
+                break;
+            case "wordMove":
+                addObject(new Word(pos, "move"));
+                break;
+            case "wordStop":
+                addObject(new Word(pos, "stop"));
                 break;
 
             default:

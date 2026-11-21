@@ -5,7 +5,7 @@ import pt.iscte.poo.utils.Point2D;
 public class Box extends MovableElement {
 
     public Box(Point2D position) {
-        super(position, "box", 6);
+        super(position, "box", 15);
     }
 }
 
