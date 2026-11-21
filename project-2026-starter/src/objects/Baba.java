@@ -1,10 +1,11 @@
 package objects;
 
+import java.util.List;
+
 import pt.iscte.poo.game.Room;
 import pt.iscte.poo.utils.Direction;
 import pt.iscte.poo.utils.Point2D;
 
-/** Personagem controlada pelo jogador. */
 public class Baba extends GameElement {
 
     private String direction = "r";
@@ -25,11 +26,35 @@ public class Baba extends GameElement {
             case LEFT:  direction = "l"; break;
             case RIGHT: direction = "r"; break;
         }
+
         Point2D next = getPosition().plus(d.asVector());
-        if (room.canEnter(next)) {
-            setPosition(next);
-            return true;
+
+        if (!room.isInside(next)) {
+            return false;
         }
-        return false;
+    
+        List<GameElement> inFront = room.getElementsAt(next);
+
+        for (GameElement e : inFront) {
+            if (!canEnter(e, d)) {
+                return false;
+            }
+        }
+    
+        for (GameElement e : inFront) {
+            if (e instanceof Movable) {
+                ((Movable) e).push(d, this);
+            }
+        }
+    
+        setPosition(next);
+        return true;
+    }
+
+    private boolean canEnter(GameElement e, Direction d) {
+        if (e instanceof Movable) {
+            return ((Movable) e).canBePushed(d, this);
+        }
+        return e.isTraversable();
     }
 }

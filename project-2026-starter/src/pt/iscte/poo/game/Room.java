@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Scanner;
 
 import objects.Baba;
+import objects.Box;
 import objects.CrackedWall;
 import objects.Dirt;
 import objects.GameElement;
@@ -121,6 +122,9 @@ public class Room {
             case 'g':
                 addObject(new Grass(pos));
                 break;
+            case 'b':
+                addObject(new Box(pos));
+                break;
             default:
                 break;
         }
@@ -137,5 +141,15 @@ public class Room {
             default:
                 break;
         }
+    }
+    
+    public List<GameElement> getElementsAt(Point2D p) {
+        List<GameElement> result = new ArrayList<>();
+        for (ImageTile t : objects) {
+            if (t instanceof GameElement && t.getPosition().equals(p)) {
+                result.add((GameElement) t);
+            }
+        }
+        return result;
     }
 }

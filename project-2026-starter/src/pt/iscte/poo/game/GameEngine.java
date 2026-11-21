@@ -73,4 +73,8 @@ public class GameEngine implements Observer {
     public Baba getPlayer() {
         return currentRoom.getPlayer();
     }
+
+    public Room getRoom() {
+        return currentRoom;
+    }
 }
