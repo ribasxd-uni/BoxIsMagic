@@ -8,6 +8,7 @@ import java.util.Scanner;
 
 import objects.*;
 import pt.iscte.poo.gui.ImageTile;
+import pt.iscte.poo.utils.Direction;
 import pt.iscte.poo.utils.Point2D;
 
 public class Room {
@@ -17,6 +18,9 @@ public class Room {
     private Baba player;
     private int cols;
     private int rows;
+    private boolean boxWin;
+    private boolean boxMove;
+    private boolean boxStop;
 
     public Room() {
         objects = new ArrayList<>();
@@ -56,6 +60,55 @@ public class Room {
                 return false;
         }
         return true;
+    }
+
+    public boolean isBoxWin() {
+        return boxWin;
+    }
+
+    public boolean isBoxMove() {
+        return boxMove;
+    }
+
+    public boolean isBoxStop() {
+        return boxStop;
+    }
+
+    public void updateRules(){
+        boxWin= false;
+        boxMove= false;
+        boxStop= false;
+        for (ImageTile t : objects) {
+            if (t instanceof Word && ((Word) t).getText().equals("is")) {
+                checkSentence(t.getPosition(), Direction.RIGHT);
+                checkSentence(t.getPosition(), Direction.DOWN);
+            }
+        }
+
+    }
+    private void checkSentence(Point2D is, Direction d){
+        Word before= wordAt(is.plus(d.opposite().asVector()));
+        Word after= wordAt(is.plus(d.asVector()));
+        if(before == null || after == null || !before.getText().equals("box")){
+            return;
+        }
+        switch (after.getText()){
+            case "win":  boxWin = true;  break;
+            case "move": boxMove = true; break;
+            case "stop": boxStop = true; break;
+            default: break;
+        }
+
+    }
+
+
+    private Word wordAt(Point2D p) {
+        for (GameElement e : getElementsAt(p)) {
+            if (e instanceof Word) {
+                return (Word) e;
+            }
+        }
+        return null;
     }
 
     /**

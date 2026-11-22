@@ -15,8 +15,10 @@ public class GameEngine implements Observer {
     private static GameEngine INSTANCE = new GameEngine();
     private static final String ROOMS_DIRECTORY = "rooms";
     private int moves = 0;
+    private int level=0;
     private Room currentRoom;
     private int lastTickProcessed = 0;
+    private boolean gameOver = false;
 
     private GameEngine() {
         try {

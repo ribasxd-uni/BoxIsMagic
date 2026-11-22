@@ -15,6 +15,11 @@ public class MovableElement extends GameElement implements Movable {
         super(position, name, layer);
     }
 
+    @Override
+    public boolean isTraversable() {
+        return false;
+    }
+
    @Override
     public boolean canBePushed(Direction d, GameElement pusher) {
         Room room = GameEngine.getInstance().getRoom();
@@ -33,8 +38,8 @@ public class MovableElement extends GameElement implements Movable {
     }
 
     private boolean canShareCellWith(GameElement e, Direction d) {
-        if (e instanceof Movable) {
-            return ((Movable) e).canBePushed(d, this);
+        if (e instanceof Movable && ((Movable) e).canBePushed(d, this)) {
+             return true;
         }
         return e.isTraversable();
     }
@@ -47,7 +52,7 @@ public class MovableElement extends GameElement implements Movable {
         List<GameElement> inFront = new ArrayList<>(room.getElementsAt(newPosition));
 
         for (GameElement e : inFront) {
-            if (e instanceof Movable) {
+            if (e instanceof Movable && ((Movable) e).canBePushed(d, this)) {
                 ((Movable) e).push(d, this);
             }
         }
