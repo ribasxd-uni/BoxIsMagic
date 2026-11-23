@@ -45,8 +45,8 @@ public class MovableElement extends GameElement implements Movable {
     }
 
     @Override
-    public void push(pt.iscte.poo.utils.Direction d, GameElement pusher) {
-         Room room = GameEngine.getInstance().getRoom();
+    public void push(Direction d, GameElement pusher) {
+        Room room = GameEngine.getInstance().getRoom();
         Point2D newPosition = getPosition().plus(d.asVector());
 
         List<GameElement> inFront = new ArrayList<>(room.getElementsAt(newPosition));

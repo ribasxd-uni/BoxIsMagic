@@ -42,7 +42,7 @@ public class Baba extends GameElement {
         }
     
         for (GameElement e : inFront) {
-            if (e instanceof Movable) {
+            if (e instanceof Movable && ((Movable) e).canBePushed(d, this)) {
                 ((Movable) e).push(d, this);
             }
         }
@@ -52,8 +52,8 @@ public class Baba extends GameElement {
     }
 
     private boolean canEnter(GameElement e, Direction d) {
-        if (e instanceof Movable) {
-            return ((Movable) e).canBePushed(d, this);
+        if (e instanceof Movable && ((Movable) e).canBePushed(d, this)) {
+            return true;
         }
         return e.isTraversable();
     }

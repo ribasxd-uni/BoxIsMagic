@@ -51,16 +51,7 @@ public class Room {
     }
 
 
-    public boolean canEnter(Point2D p) {
-        if (!isInside(p))
-            return false;
-        for (ImageTile t : objects) {
-            if (t instanceof GameElement && t.getPosition().equals(p)
-                    && !((GameElement) t).isTraversable())
-                return false;
-        }
-        return true;
-    }
+
 
     public boolean isBoxWin() {
         return boxWin;

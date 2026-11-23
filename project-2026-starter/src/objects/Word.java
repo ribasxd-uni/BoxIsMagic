@@ -8,18 +8,18 @@ public class Word extends MovableElement{
 
     private final String text;
 
-    public Word(Point2D position, String text){
+    public Word(Point2D position, String text) {
         super(position, "word-" + text, 15);
         this.text = text;
     }
 
-    public String getText(){
+    public String getText() {
         return text;
     }
 
     @Override
     public boolean canBePushed(Direction d, GameElement pusher) {
-        Point2D next =getPosition().plus(d.asVector());
+        Point2D next = getPosition().plus(d.asVector());
         for (GameElement e : GameEngine.getInstance().getRoom().getElementsAt(next)) {
             if (e instanceof Word) {
                 return false;

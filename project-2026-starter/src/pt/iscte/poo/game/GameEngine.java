@@ -5,6 +5,9 @@ import java.io.File;
 import java.io.FileNotFoundException;
 
 import objects.Baba;
+import objects.Box;
+import objects.Flag;
+import objects.GameElement;
 import pt.iscte.poo.gui.ImageGUI;
 import pt.iscte.poo.observer.Observed;
 import pt.iscte.poo.observer.Observer;
@@ -15,17 +18,18 @@ public class GameEngine implements Observer {
     private static GameEngine INSTANCE = new GameEngine();
     private static final String ROOMS_DIRECTORY = "rooms";
     private int moves = 0;
-    private int level=0;
+    private int level = 0;
     private Room currentRoom;
     private int lastTickProcessed = 0;
     private boolean gameOver = false;
 
     private GameEngine() {
         try {
-            currentRoom = Room.readRoom(new File(ROOMS_DIRECTORY + "/room1.txt"));
+            currentRoom = Room.readRoom(new File(ROOMS_DIRECTORY + "/room0.txt"));
         } catch (FileNotFoundException e) {
             throw new IllegalStateException("Nivel nao encontrado: " + e.getMessage());
         }
+        currentRoom.updateRules();
         updateGUI();
     }
 
@@ -44,6 +48,7 @@ public class GameEngine implements Observer {
                 Direction d = Direction.directionFor(k);
                 if (getPlayer().move(d, currentRoom)) {
                     moves++;
+                    currentRoom.updateRules();
                     updateStatus();
                 }
             }
@@ -55,6 +60,16 @@ public class GameEngine implements Observer {
             processTick();
         }
         ImageGUI.getInstance().update();
+    }
+
+    private boolean playerReachedGoal(){
+        for(GameElement e: currentRoom.getElementsAt(getPlayer().getPosition())){
+            if (e instanceof Flag || (e instanceof Box && currentRoom.isBoxWin())){
+                return true;
+            }
+
+        }
+        return false;
     }
 
     private void processTick() {
@@ -69,7 +84,11 @@ public class GameEngine implements Observer {
     }
  
     private void updateStatus() {
-        ImageGUI.getInstance().setStatusMessage("Nivel: " + currentRoom.getName() + " | Movimentos: " + moves);
+        String msg=("Nivel: " + currentRoom.getName() + " | Movimentos: " + moves);
+        if(playerReachedGoal()){
+            msg+= "| Objetivo concluido";
+        }
+        ImageGUI.getInstance().setStatusMessage(msg);
     }   
 
     public Baba getPlayer() {
