@@ -12,6 +12,7 @@ public class Flag extends MovableElement{
     public boolean isTraversable() {
         return true;
     }
+    
     @Override
     public boolean canBePushed(Direction d, GameElement pusher){
         if(pusher instanceof Baba){
