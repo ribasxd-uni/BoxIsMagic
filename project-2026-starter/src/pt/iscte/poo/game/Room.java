@@ -4,6 +4,7 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Scanner;
 
 import objects.*;
@@ -199,10 +200,16 @@ public class Room {
             case "wordStop":
                 addObject(new Word(pos, "stop"));
                 break;
-
+            case "key":
+                addObject(new Key(pos, HINTS.get(roomName)));
+                break;
             default:
                 break;
         }
+    }
+
+    public void removeObject(ImageTile obj) {
+        objects.remove(obj);
     }
     
     public List<GameElement> getElementsAt(Point2D p) {
@@ -214,4 +221,9 @@ public class Room {
         }
         return result;
     }
+
+    private static final Map<String, String> HINTS = Map.of(
+        "room0.txt", "O baba cai no buraco, talvez se fosse tapado seria mais fácil",
+        "room1.txt", "Que caixa pesada!  Seria tão bom passar por cima dela",
+        "room2.txt", "A bandeira despareceu! Tem que haver outro caminho");
 }

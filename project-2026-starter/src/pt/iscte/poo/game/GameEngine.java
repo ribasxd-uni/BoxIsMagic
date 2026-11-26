@@ -24,13 +24,7 @@ public class GameEngine implements Observer {
     private boolean gameOver = false;
 
     private GameEngine() {
-        try {
-            currentRoom = Room.readRoom(new File(ROOMS_DIRECTORY + "/room0.txt"));
-        } catch (FileNotFoundException e) {
-            throw new IllegalStateException("Nivel nao encontrado: " + e.getMessage());
-        }
-        currentRoom.updateRules();
-        updateGUI();
+        loadLevel(0);
     }
 
 	public static GameEngine getInstance() {
@@ -39,7 +33,9 @@ public class GameEngine implements Observer {
 
     @Override
     public void update(Observed source) {
-
+        if (gameOver) {
+            return;
+        }
         if (ImageGUI.getInstance().wasKeyPressed()) {
 
             int k = ImageGUI.getInstance().keyPressed();
@@ -49,12 +45,17 @@ public class GameEngine implements Observer {
                 if (getPlayer().move(d, currentRoom)) {
                     moves++;
                     currentRoom.updateRules();
-                    updateStatus();
+                    if(playerReachedGoal()){ nextLevel();}
+                    else{updateStatus();}
                 }
             }
 
+            if (k == KeyEvent.VK_R) {
+                restartLevel();
+            }
             updateGUI();
         }
+
         int t = ImageGUI.getInstance().getTicks();
         while (lastTickProcessed < t) {
             processTick();
@@ -91,11 +92,36 @@ public class GameEngine implements Observer {
         ImageGUI.getInstance().setStatusMessage(msg);
     }   
 
+    private void loadLevel(int level) {
+        try {
+            currentRoom = Room.readRoom(new File(ROOMS_DIRECTORY + "/room" + level + ".txt"));
+            this.level = level;
+            currentRoom.updateRules();
+            updateGUI();
+            updateStatus();
+        } catch (FileNotFoundException e) {
+        throw new IllegalStateException("Nivel nao encontrado: " + e.getMessage());}
+    }
+
+    private void nextLevel() {
+        File next = new File(ROOMS_DIRECTORY + "/room" + (level + 1) + ".txt");
+        if (next.exists()) {
+            loadLevel(level + 1);
+        } else {
+            gameOver = true;
+            ImageGUI.getInstance().setStatusMessage("Parabens! Concluiu todos os niveis com " + moves + " movimentos!");
+        }
+    }
+
     public Baba getPlayer() {
         return currentRoom.getPlayer();
     }
 
     public Room getRoom() {
         return currentRoom;
+    }
+
+    public void restartLevel() {
+        loadLevel(level);
     }
 }

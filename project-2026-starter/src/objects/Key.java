@@ -1,25 +1,24 @@
 package objects;
-import pt.iscte.poo.utils.Direction;
+import pt.iscte.poo.game.Room;
+import pt.iscte.poo.gui.ImageGUI;
 import pt.iscte.poo.utils.Point2D;
 
-public class Key extends MovableElement{
+public class Key extends GameElement implements Interactable {
 
-    public Key(Point2D position) {
+    private final String hint;
+
+    public Key(Point2D position, String hint) {
         super(position, "key", 12);
+        this.hint = hint;
     }
 
     @Override
-    public boolean isTraversable() {
-        return true;
+    public void interact(Room room) {
+        ImageGUI.getInstance().showMessage("Dica", hint);
+        room.removeObject(this);
     }
 
-    @Override
-    public boolean canBePushed(Direction d, GameElement pusher){
-        if(pusher instanceof Baba){
-            return false;
-        }
-        return super.canBePushed(d, pusher);
-    }
+    
 }
 
 

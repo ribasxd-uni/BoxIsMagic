@@ -48,6 +48,12 @@ public class Baba extends GameElement {
         }
     
         setPosition(next);
+        for (GameElement e : room.getElementsAt(next)) {
+            if (e instanceof Interactable) {
+                ((Interactable) e).interact(room);
+            }
+        }
+        
         return true;
     }
 

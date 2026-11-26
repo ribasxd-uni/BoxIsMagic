@@ -28,3 +28,4 @@ flag,20,4
 wordBox,2,12
 wordIs,3,12
 wordStop,4,12
+key,4,4
