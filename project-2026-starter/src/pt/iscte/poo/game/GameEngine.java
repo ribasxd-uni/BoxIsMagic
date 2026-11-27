@@ -123,5 +123,6 @@ public class GameEngine implements Observer {
 
     public void restartLevel() {
         loadLevel(level);
+        moves = 0;
     }
 }
