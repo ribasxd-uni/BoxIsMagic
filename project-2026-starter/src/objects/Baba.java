@@ -9,14 +9,15 @@ import pt.iscte.poo.utils.Point2D;
 public class Baba extends GameElement {
 
     private String direction = "r";
+    private boolean lizard = false;
 
     public Baba(Point2D position) {
         super(position, "baba", 25);
     }
 
     @Override
-    public String getName() {
-        return "baba-" + direction;
+    public String getName() {                           
+        return (lizard ? "lizard-" : "baba-") + direction;
     }
 
     public boolean move(Direction d, Room room) {
@@ -61,6 +62,12 @@ public class Baba extends GameElement {
         if (e instanceof Movable && ((Movable) e).canBePushed(d, this)) {
             return true;
         }
+        if (lizard && e instanceof Wall) {               
+            return true;
+        }
         return e.isTraversable();
+    }
+    public void setLizard(boolean lizard) {
+        this.lizard = lizard;
     }
 }

@@ -51,9 +51,6 @@ public class Room {
         return p.getX() >= 0 && p.getX() < cols && p.getY() >= 0 && p.getY() < rows;
     }
 
-
-
-
     public boolean isBoxWin() {
         return boxWin;
     }
@@ -70,6 +67,7 @@ public class Room {
         boxWin= false;
         boxMove= false;
         boxStop= false;
+        player.setLizard(false);
         for (ImageTile t : objects) {
             if (t instanceof Word && ((Word) t).getText().equals("is")) {
                 checkSentence(t.getPosition(), Direction.RIGHT);
@@ -81,7 +79,16 @@ public class Room {
     private void checkSentence(Point2D is, Direction d){
         Word before= wordAt(is.plus(d.opposite().asVector()));
         Word after= wordAt(is.plus(d.asVector()));
-        if(before == null || after == null || !before.getText().equals("box")){
+        if (before == null || after == null) {
+            return;
+        }
+        if (before.getText().equals("baba")) {
+            if (after.getText().equals("lizard")) {
+                player.setLizard(true);
+            }
+            return;
+        }
+        if (!before.getText().equals("box")) {
             return;
         }
         switch (after.getText()){
@@ -203,6 +210,12 @@ public class Room {
             case "key":
                 addObject(new Key(pos, HINTS.get(roomName)));
                 break;
+            case "wordBaba":
+                addObject(new Word(pos, "baba"));
+                break;
+            case "wordLizard":
+                addObject(new Word(pos, "lizard"));
+                break; 
             default:
                 break;
         }
@@ -225,5 +238,6 @@ public class Room {
     private static final Map<String, String> HINTS = Map.of(
         "room0.txt", "O baba cai no buraco, talvez se fosse tapado seria mais fácil",
         "room1.txt", "Que caixa pesada!  Seria tão bom passar por cima dela",
-        "room2.txt", "A bandeira despareceu! Tem que haver outro caminho");
+        "room2.txt", "A bandeira despareceu! Tem que haver outro caminho",
+        "room3.txt", "A flag está coberta por uma parede, talvez se fosse possivel escalar a parede seria mais fácil");
 }

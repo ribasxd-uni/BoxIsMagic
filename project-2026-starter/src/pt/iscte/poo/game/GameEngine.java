@@ -18,6 +18,7 @@ public class GameEngine implements Observer {
     private static GameEngine INSTANCE = new GameEngine();
     private static final String ROOMS_DIRECTORY = "rooms";
     private int moves = 0;
+    private int currentMoves = 0;
     private int level = 0;
     private Room currentRoom;
     private int lastTickProcessed = 0;
@@ -32,7 +33,7 @@ public class GameEngine implements Observer {
 	}
 
     @Override
-    public void update(Observed source) {
+    public void update(Observed source) {   
         if (gameOver) {
             return;
         }
@@ -42,11 +43,15 @@ public class GameEngine implements Observer {
 
             if (k == KeyEvent.VK_LEFT || k == KeyEvent.VK_RIGHT || k == KeyEvent.VK_UP || k == KeyEvent.VK_DOWN) {
                 Direction d = Direction.directionFor(k);
+                Room roomBefore = currentRoom;
                 if (getPlayer().move(d, currentRoom)) {
-                    moves++;
-                    currentRoom.updateRules();
-                    if(playerReachedGoal()){ nextLevel();}
-                    else{updateStatus();}
+                    moves++;                          
+                    if (currentRoom == roomBefore) {  
+                        currentMoves++;     
+                        currentRoom.updateRules();
+                        if (playerReachedGoal()) {nextLevel();} 
+                        else {updateStatus();}
+                    }
                 }
             }
 
@@ -61,7 +66,7 @@ public class GameEngine implements Observer {
             processTick();
         }
         ImageGUI.getInstance().update();
-    }
+}
 
     private boolean playerReachedGoal(){
         for(GameElement e: currentRoom.getElementsAt(getPlayer().getPosition())){
@@ -85,9 +90,10 @@ public class GameEngine implements Observer {
     }
  
     private void updateStatus() {
-        String msg=("Nivel: " + currentRoom.getName() + " | Movimentos: " + moves);
+        String msg=("Nivel: " + currentRoom.getName() + " | Movimentos: " + currentMoves);
         if(playerReachedGoal()){
             msg+= "| Objetivo concluido";
+            moves += currentMoves;
         }
         ImageGUI.getInstance().setStatusMessage(msg);
     }   
@@ -97,6 +103,7 @@ public class GameEngine implements Observer {
             currentRoom = Room.readRoom(new File(ROOMS_DIRECTORY + "/room" + level + ".txt"));
             this.level = level;
             currentRoom.updateRules();
+            currentMoves = 0;
             updateGUI();
             updateStatus();
         } catch (FileNotFoundException e) {
@@ -123,6 +130,5 @@ public class GameEngine implements Observer {
 
     public void restartLevel() {
         loadLevel(level);
-        moves = 0;
     }
 }
