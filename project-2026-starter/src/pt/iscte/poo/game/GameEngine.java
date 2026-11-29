@@ -3,12 +3,15 @@ package pt.iscte.poo.game;
 import java.awt.event.KeyEvent;
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.util.ArrayList;
 
 import objects.Baba;
 import objects.Box;
 import objects.Flag;
 import objects.GameElement;
+import objects.Tickable;
 import pt.iscte.poo.gui.ImageGUI;
+import pt.iscte.poo.gui.ImageTile;
 import pt.iscte.poo.observer.Observed;
 import pt.iscte.poo.observer.Observer;
 import pt.iscte.poo.utils.Direction;
@@ -80,6 +83,13 @@ public class GameEngine implements Observer {
 
     private void processTick() {
         lastTickProcessed++;
+        Room room = currentRoom;
+        for (ImageTile t : new ArrayList<>(room.getObjects())) {
+            if (room != currentRoom) return;   // o nivel reiniciou
+            if (t instanceof Tickable && room.getObjects().contains(t))
+                ((Tickable) t).tick(room);
+        }
+        updateGUI();
     }
 
     public void updateGUI() {

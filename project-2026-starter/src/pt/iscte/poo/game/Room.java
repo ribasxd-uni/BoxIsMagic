@@ -22,6 +22,7 @@ public class Room {
     private boolean boxWin;
     private boolean boxMove;
     private boolean boxStop;
+    private boolean statueStop;
 
     public Room() {
         objects = new ArrayList<>();
@@ -63,6 +64,8 @@ public class Room {
         return boxStop;
     }
 
+    public boolean isStatueStop() { return statueStop; }
+
     public void updateRules(){
         boxWin= false;
         boxMove= false;
@@ -86,6 +89,10 @@ public class Room {
             if (after.getText().equals("lizard")) {
                 player.setLizard(true);
             }
+            return;
+        }
+        if (before.getText().equals("statue")) {
+            if (after.getText().equals("stop")) statueStop = true;
             return;
         }
         if (!before.getText().equals("box")) {
@@ -216,6 +223,12 @@ public class Room {
             case "wordLizard":
                 addObject(new Word(pos, "lizard"));
                 break; 
+            case "statue":
+                addObject(new Statue(pos));
+                break;
+            case "wordStatue":
+                addObject(new Word(pos, "statue"));
+                break;
             default:
                 break;
         }
@@ -239,5 +252,7 @@ public class Room {
         "room0.txt", "O baba cai no buraco, talvez se fosse tapado seria mais fácil",
         "room1.txt", "Que caixa pesada!  Seria tão bom passar por cima dela",
         "room2.txt", "A bandeira despareceu! Tem que haver outro caminho",
-        "room3.txt", "A flag está coberta por uma parede, talvez se fosse possivel escalar a parede seria mais fácil");
+        "room3.txt", "A flag está coberta por uma parede, talvez se fosse possivel escalar a parede seria mais fácil",
+        "room4.txt", "Que guarda amedrontador! Há de haver uma maneira de o parar"
+    );
 }
