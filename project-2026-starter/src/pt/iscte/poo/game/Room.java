@@ -2,10 +2,7 @@ package pt.iscte.poo.game;
 
 import java.io.File;
 import java.io.FileNotFoundException;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.Scanner;
+import java.util.*;
 
 import objects.*;
 import pt.iscte.poo.gui.ImageTile;
@@ -52,58 +49,42 @@ public class Room {
         return p.getX() >= 0 && p.getX() < cols && p.getY() >= 0 && p.getY() < rows;
     }
 
-    public boolean isBoxWin() {
-        return boxWin;
+    public boolean hasRule(String subject, String verb, String complement) {
+        return rules.contains(subject + " " + verb + " " + complement);
     }
 
-    public boolean isBoxMove() {
-        return boxMove;
-    }
+    public boolean isBoxWin() { return hasRule("box", "is", "win"); }
 
-    public boolean isBoxStop() {
-        return boxStop;
-    }
+    public boolean isBoxMove() { return hasRule("box", "is", "move"); }
 
-    public boolean isStatueStop() { return statueStop; }
+    public boolean isBoxStop() { return hasRule("box", "is", "stop"); }
+
+    public boolean isStatueStop() { return hasRule("statue", "is", "stop"); }
+
+    private final Set<String> rules = new HashSet<>();
 
     public void updateRules(){
-        boxWin= false;
-        boxMove= false;
-        boxStop= false;
-        player.setLizard(false);
+        rules.clear();
         for (ImageTile t : objects) {
-            if (t instanceof Word && ((Word) t).getText().equals("is")) {
+            if (t instanceof Word && ((Word) t).getKind() == Word.Kind.VERB) {
                 checkSentence(t.getPosition(), Direction.RIGHT);
                 checkSentence(t.getPosition(), Direction.DOWN);
             }
         }
+        player.setLizard(hasRule("baba", "is", "lizard"));
 
     }
-    private void checkSentence(Point2D is, Direction d){
-        Word before= wordAt(is.plus(d.opposite().asVector()));
-        Word after= wordAt(is.plus(d.asVector()));
-        if (before == null || after == null) {
+    private void checkSentence(Point2D verbPos, Direction d){
+        Word verb = wordAt(verbPos);
+        Word before = wordAt(verbPos.plus(d.opposite().asVector()));
+        Word after = wordAt(verbPos.plus(d.asVector()));
+        if (verb == null || before == null || after == null) {
             return;
         }
-        if (before.getText().equals("baba")) {
-            if (after.getText().equals("lizard")) {
-                player.setLizard(true);
-            }
+        if (before.getKind() != Word.Kind.NOUN || after.getKind() == Word.Kind.VERB) {
             return;
         }
-        if (before.getText().equals("statue")) {
-            if (after.getText().equals("stop")) statueStop = true;
-            return;
-        }
-        if (!before.getText().equals("box")) {
-            return;
-        }
-        switch (after.getText()){
-            case "win":  boxWin = true;  break;
-            case "move": boxMove = true; break;
-            case "stop": boxStop = true; break;
-            default: break;
-        }
+        rules.add(before.getText() + " " + verb.getText() + " " + after.getText());
 
     }
 
@@ -153,7 +134,8 @@ public class Room {
                     continue;
                 String[] p = line.split(",");
                 Point2D pos = new Point2D(Integer.parseInt(p[1].trim()), Integer.parseInt(p[2].trim()));
-                r.addNamedObject(p[0].trim(), pos);
+                String dir = p.length > 3 ? p[3].trim() : null;
+                r.addNamedObject(p[0].trim(), pos, dir);
             }
         }
         return r;
@@ -181,7 +163,7 @@ public class Room {
     }
 
 
-    private void addNamedObject(String name, Point2D pos) {
+    private void addNamedObject(String name, Point2D pos, String dir) {
         switch (name) {
             case "baba":
                 player = new Baba(pos);
@@ -199,37 +181,22 @@ public class Room {
             case "flag":
                 addObject(new Flag(pos));
                 break;
-            case "wordBox":
-                addObject(new Word(pos, "box"));
-                break;
-            case "wordIs":
-                addObject(new Word(pos, "is"));
-                break;
-            case "wordWin":
-                addObject(new Word(pos, "win"));
-                break;
-            case "wordMove":
-                addObject(new Word(pos, "move"));
-                break;
-            case "wordStop":
-                addObject(new Word(pos, "stop"));
-                break;
             case "key":
                 addObject(new Key(pos, HINTS.get(roomName)));
                 break;
-            case "wordBaba":
-                addObject(new Word(pos, "baba"));
-                break;
-            case "wordLizard":
-                addObject(new Word(pos, "lizard"));
-                break; 
             case "statue":
                 addObject(new Statue(pos));
                 break;
-            case "wordStatue":
-                addObject(new Word(pos, "statue"));
+            case "acid":
+                addObject(new Acid(pos));
+                break;
+            case "ghost":
+                addObject(new Ghost(pos, Ghost.directionFromLetter(dir)));
                 break;
             default:
+                if (name.startsWith("word") && name.length() > 4) {
+                    addObject(new Word(pos, name.substring(4).toLowerCase()));
+                }
                 break;
         }
     }
@@ -237,6 +204,27 @@ public class Room {
     public void removeObject(ImageTile obj) {
         objects.remove(obj);
     }
+    public void settle() {
+        for (ImageTile t : new ArrayList<>(objects)) {
+            if (t instanceof Settleable && objects.contains(t)) {
+                ((Settleable) t).settle(this);
+                if (GameEngine.getInstance().getRoom() != this) {
+                    return;
+                }
+            }
+        }
+    }
+    public void notifyPlayerMoved(Direction d) {
+        for (ImageTile t : new ArrayList<>(objects)) {
+            if (t instanceof PlayerMoveListener && objects.contains(t)) {
+                ((PlayerMoveListener) t).onPlayerMove(d, this);
+                if (GameEngine.getInstance().getRoom() != this) {
+                    return;
+                }
+            }
+        }
+    }
+
     
     public List<GameElement> getElementsAt(Point2D p) {
         List<GameElement> result = new ArrayList<>();

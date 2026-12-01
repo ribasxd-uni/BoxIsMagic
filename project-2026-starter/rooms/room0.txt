@@ -21,6 +21,6 @@ box,12,9
 flag,18,12
 wordBox,2,10
 wordIs,3,10
-wordMove,4,8
+wordWin,4,8
 key,5,4
 flag,6,3

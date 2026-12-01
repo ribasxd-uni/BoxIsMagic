@@ -37,12 +37,17 @@ public class MovableElement extends GameElement implements Movable {
         return true;
     }
 
-    private boolean canShareCellWith(GameElement e, Direction d) {
+    protected boolean canShareCellWith(GameElement e, Direction d) {
         if (e instanceof Movable && ((Movable) e).canBePushed(d, this)) {
-             return true;
+            return true;
         }
-        return e.isTraversable();
+        return e.canBeEnteredBy(this, d);
     }
+    @Override
+    public boolean fallsInHoles() {
+        return true;
+    }
+
 
     @Override
     public void push(Direction d, GameElement pusher) {
