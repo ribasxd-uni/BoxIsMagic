@@ -16,10 +16,6 @@ public class Room {
     private Baba player;
     private int cols;
     private int rows;
-    private boolean boxWin;
-    private boolean boxMove;
-    private boolean boxStop;
-    private boolean statueStop;
 
     public Room() {
         objects = new ArrayList<>();

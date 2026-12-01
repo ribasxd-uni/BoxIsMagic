@@ -17,9 +17,7 @@ public class Ghost extends GameElement implements Interactable, Settleable, Play
             this.facing = facing;
         }
 
-        /**
-         * O nome da imagem depende da direcao em que o fantasma esta virado.
-         */
+
         @Override
         public String getName() {
             switch (facing) {
@@ -34,9 +32,7 @@ public class Ghost extends GameElement implements Interactable, Settleable, Play
             }
         }
 
-        /**
-         * Converte a letra do ficheiro de nivel (u, d, l, r) numa direcao.
-         */
+
         public static Direction directionFromLetter(String s) {
             if (s != null) {
                 switch (s.trim().toLowerCase()) {
@@ -53,9 +49,7 @@ public class Ghost extends GameElement implements Interactable, Settleable, Play
             return Direction.RIGHT;
         }
 
-        /**
-         * O fantasma e transponivel: quem entra nele (o jogador) interage com ele.
-         */
+
         @Override
         public boolean isTraversable() {
             return true;
@@ -66,17 +60,13 @@ public class Ghost extends GameElement implements Interactable, Settleable, Play
             return true;
         }
 
-        /**
-         * O jogador morre ao interagir com o fantasma.
-         */
+
         @Override
         public void interact(Room room) {
             GameEngine.getInstance().restartLevel();
         }
 
-        /**
-         * Move-se uma celula na direcao oposta a do jogador.
-         */
+
         @Override
         public void onPlayerMove(Direction d, Room room) {
             facing = d.opposite();
@@ -98,9 +88,6 @@ public class Ghost extends GameElement implements Interactable, Settleable, Play
             setPosition(next);
         }
 
-        /**
-         * O fantasma passa por paredes, empurra o que for empurravel e respeita o resto.
-         */
         private boolean canEnter(GameElement e, Direction d) {
             if (e instanceof Movable && ((Movable) e).canBePushed(d, this)) {
                 return true;
@@ -111,9 +98,6 @@ public class Ghost extends GameElement implements Interactable, Settleable, Play
             return e.canBeEnteredBy(this, d);
         }
 
-        /**
-         * O jogador morre se estiver na celula do fantasma ou se este estiver na bandeira.
-         */
         @Override
         public void settle(Room room) {
             for (GameElement e : room.getElementsAt(getPosition())) {

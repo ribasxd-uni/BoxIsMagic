@@ -45,19 +45,8 @@ public class GameEngine implements Observer {
             int k = ImageGUI.getInstance().keyPressed();
 
             if (k == KeyEvent.VK_LEFT || k == KeyEvent.VK_RIGHT || k == KeyEvent.VK_UP || k == KeyEvent.VK_DOWN) {
-                Direction d = Direction.directionFor(k);
-                Room roomBefore = currentRoom;
-                if (getPlayer().move(d, currentRoom)) {
-                    moves++;                          
-                    if (currentRoom == roomBefore) {  
-                        currentMoves++;     
-                        currentRoom.updateRules();
-                        if (playerReachedGoal()) {nextLevel();} 
-                        else {updateStatus();}
-                    }
-                }
+                movePlayer(Direction.directionFor(k));
             }
-
             if (k == KeyEvent.VK_R) {
                 restartLevel();
             }
@@ -71,6 +60,35 @@ public class GameEngine implements Observer {
         ImageGUI.getInstance().update();
 }
 
+    public void movePlayer(Direction d) {
+        Room roomBefore = currentRoom;
+        if (!getPlayer().move(d, currentRoom)) {
+            return;
+        }
+        moves++;
+        if (currentRoom != roomBefore) {
+            return;
+        }
+        currentMoves++;
+        currentRoom.updateRules();
+        currentRoom.settle();
+        if (currentRoom != roomBefore) {
+            return;
+        }
+        if (playerReachedGoal()) {
+            nextLevel();
+            return;
+        }
+        currentRoom.notifyPlayerMoved(d);
+        if (currentRoom != roomBefore) {
+            return;
+        }
+        currentRoom.updateRules();
+        currentRoom.settle();
+        if (currentRoom == roomBefore) {
+            updateStatus();
+        }
+    }
     private boolean playerReachedGoal(){
         for(GameElement e: currentRoom.getElementsAt(getPlayer().getPosition())){
             if (e instanceof Flag || (e instanceof Box && currentRoom.isBoxWin())){
