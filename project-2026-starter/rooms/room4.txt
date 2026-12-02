@@ -1,31 +1,31 @@
-23,15
-XXXXXXXXXXXXXXXXXXXXXXX
-XXXg  gXXXXXXXXg   XXXX
-XXg     XXXXXg     g XX
-Xg       gXXX    X    X
-X         XXX  gXX   gX
-XX        XXXg        X
-Xg       gXXX     X   X
-XXgX XXXXXX XXg   XX XX
-XXXXHXXXXXXXXXX       X
-XXXg gXXXXXXXXg   gXXXX
-XXg    gXXXXX    XXXXXX
-Xg      gXXXX   XX g XX
-XX      XXXXXg  XX   XX
-XXXg  gXXXXXXXXXXXXXXXX
-XXXXXXXXXXXXXXXXXXXXXXX
- 
-baba,3,2,r
-wordBox,3,4
-wordIs,4,4
-wordMove,7,3
-box,6,5
-wordBaba,3,11
-wordIs,4,11
-wordLizard,3,12
-statue,18,4,l
-wordStatue,15,5
-wordIs,16,5
-wordStop,19,3
-flag,19,12
-key,11,7
+21,15
+XXXXXXXXXXXXXXXXXXXXX
+Xg  XX   gX     XX gX
+X    X    X  H    g X
+X  g      Xg    XX  X
+XXX     g X  g    x X
+X H       X XX    X X
+X         X  g      X
+Xg        H         X
+X      XXxX  XX g H X
+XxXX      Xg XX XXX X
+X       H X g   X X X
+X  XX     X     XXX X
+X   X  gX XH  x   g X
+Xg    g XgX   X     X
+XXXXXXXXXXXXXXXXXXXXX
+
+baba,3,10,r
+box,7,7
+wordBox,3,3
+wordIs,4,3
+wordMove,5,5
+wordBaba,13,4
+wordIs,14,4
+wordLizard,15,6
+flag,17,10
+rock,2,6
+rock,7,11
+rock,12,11
+rock,17,5
+key,16,7

@@ -1,0 +1,32 @@
+23,15
+XXXXXXXXXXXXXXXXXXXXXXX
+XXXg  gXXXXXXXXg   XXXX
+XXg     XXXXXg     g XX
+Xg       gXXX    X    X
+X         XXX  gXX   gX
+XX        XXXg        X
+Xg       gXXX     X   X
+XXgX XXXXXX XXg   XX XX
+XXXXHXXXXXXXXXX       X
+XXXg gXXXXXXXXg   gXXXX
+XXg    gXXXXX    XXXXXX
+Xg      gXXXX   XX g XX
+XX      XXXXXg  XX   XX
+XXXg  gXXXXXXXXXXXXXXXX
+XXXXXXXXXXXXXXXXXXXXXXX
+ 
+baba,3,2,r
+wordBox,3,4
+wordIs,4,4
+wordMove,7,3
+box,6,5
+wordBaba,3,11
+wordIs,4,11
+wordLizard,3,12
+statue,18,4,l
+wordStatue,15,5
+wordIs,16,5
+wordStop,19,3
+flag,19,12
+key,11,7
+acid,4,7

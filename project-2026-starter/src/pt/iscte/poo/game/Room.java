@@ -234,9 +234,10 @@ public class Room {
 
     private static final Map<String, String> HINTS = Map.of(
         "room0.txt", "O baba cai no buraco, talvez se fosse tapado seria mais fácil",
-        "room1.txt", "Que caixa pesada!  Seria tão bom passar por cima dela",
+        "room1.txt", "Que caixa pesada!  Algo deve estar a impedir que a caixa se mova.",
         "room2.txt", "A bandeira despareceu! Tem que haver outro caminho",
-        "room3.txt", "A flag está coberta por uma parede, talvez se fosse possivel escalar a parede seria mais fácil",
-        "room4.txt", "Que guarda amedrontador! Há de haver uma maneira de o parar"
+        "room3.txt", "Boooo, que fantasma assustador! Aquele frasco de àcido também parece perigoso.",
+        "room4.txt", "A flag está coberta por uma parede, talvez se fosse possivel escalar a parede seria mais fácil",
+        "room5.txt", "Que guarda amedrontador! Há de haver uma maneira de o parar"
     );
 }

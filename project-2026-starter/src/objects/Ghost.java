@@ -9,7 +9,7 @@ import pt.iscte.poo.utils.Point2D;
 
 
 public class Ghost extends GameElement implements Interactable, Settleable, PlayerMoveListener {
-
+  
         private Direction facing;
 
         public Ghost(Point2D position, Direction facing) {

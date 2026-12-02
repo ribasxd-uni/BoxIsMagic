@@ -18,7 +18,6 @@ public class Key extends GameElement implements Interactable {
         room.removeObject(this);
     }
 
-    
 }
 
 

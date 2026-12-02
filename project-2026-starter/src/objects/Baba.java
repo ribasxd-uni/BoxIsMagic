@@ -71,6 +71,7 @@ public class Baba extends GameElement {
     public void setLizard(boolean lizard) {
         this.lizard = lizard;
     }
+    
     @Override
     public void onExplosion(Room room) {
         GameEngine.getInstance().restartLevel();
