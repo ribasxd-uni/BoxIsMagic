@@ -11,22 +11,14 @@ public class Hole extends GameElement implements Interactable, Settleable {
         super(position, "hole", 7);
     }
     private boolean isCovered(Room room) {
-        for (GameElement e : room.getElementsAt(getPosition())) {
-            if (e instanceof Box) {
-                return true;
-            }
-        }
-        return false;
+        return room.hasElementAt(getPosition(), e -> e instanceof Box);
     }
 
    @Override
     public void interact(Room room) {
-        for (GameElement e : room.getElementsAt(getPosition())) {
-            if (isCovered(room)) {
-                return;
-            }
+        if (!isCovered(room)) {
+            GameEngine.getInstance().restartLevel();
         }
-        GameEngine.getInstance().restartLevel();
     }
     @Override
     public void settle(Room room) {

@@ -13,12 +13,7 @@ public class Box extends MovableElement {
 
     private boolean coversHole() {
         Room room = GameEngine.getInstance().getRoom();
-        for (GameElement e : room.getElementsAt(getPosition())) {
-            if (e instanceof Hole) {
-                return true;
-            }
-        }
-        return false;
+        return room.hasElementAt(getPosition(), e -> e instanceof Hole);
     }
     @Override
     public boolean isTraversable() {

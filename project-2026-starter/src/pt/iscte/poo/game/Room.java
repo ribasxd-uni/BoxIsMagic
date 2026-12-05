@@ -3,6 +3,8 @@ package pt.iscte.poo.game;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.*;
+import java.util.function.Predicate;
+import java.util.stream.Collectors;
 
 import objects.*;
 import pt.iscte.poo.gui.ImageTile;
@@ -222,14 +224,22 @@ public class Room {
     }
 
     
+    /** Devolve os elementos da sala que satisfazem o filtro. */
+    public List<GameElement> getElements(Predicate<GameElement> filter) {
+        return objects.stream()
+                .filter(t -> t instanceof GameElement)
+                .map(t -> (GameElement) t)
+                .filter(filter)
+                .collect(Collectors.toList());
+    }
+
     public List<GameElement> getElementsAt(Point2D p) {
-        List<GameElement> result = new ArrayList<>();
-        for (ImageTile t : objects) {
-            if (t instanceof GameElement && t.getPosition().equals(p)) {
-                result.add((GameElement) t);
-            }
-        }
-        return result;
+        return getElements(e -> e.getPosition().equals(p));
+    }
+
+    /** Existe algum elemento na posicao p que satisfaz o filtro? */
+    public boolean hasElementAt(Point2D p, Predicate<GameElement> filter) {
+        return getElementsAt(p).stream().anyMatch(filter);
     }
 
     private static final Map<String, String> HINTS = Map.of(

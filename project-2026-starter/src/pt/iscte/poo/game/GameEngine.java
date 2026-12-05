@@ -8,7 +8,6 @@ import java.util.ArrayList;
 import objects.Baba;
 import objects.Box;
 import objects.Flag;
-import objects.GameElement;
 import objects.Tickable;
 import pt.iscte.poo.gui.ImageGUI;
 import pt.iscte.poo.gui.ImageTile;
@@ -90,13 +89,8 @@ public class GameEngine implements Observer {
         }
     }
     private boolean playerReachedGoal(){
-        for(GameElement e: currentRoom.getElementsAt(getPlayer().getPosition())){
-            if (e instanceof Flag || (e instanceof Box && currentRoom.isBoxWin())){
-                return true;
-            }
-
-        }
-        return false;
+        return currentRoom.hasElementAt(getPlayer().getPosition(),
+                e -> e instanceof Flag || (e instanceof Box && currentRoom.isBoxWin()));
     }
 
     private void processTick() {

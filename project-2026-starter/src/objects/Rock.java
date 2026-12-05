@@ -11,11 +11,8 @@ public class Rock extends MovableElement {
     @Override
     protected void onPushed(GameElement pusher) {
         Room room = GameEngine.getInstance().getRoom();
-        for (GameElement e : room.getElementsAt(getPosition())) {
-            if (e instanceof Acid) {
-                room.removeObject(this);
-                return;
-            }
+        if (room.hasElementAt(getPosition(), e -> e instanceof Acid)) {
+            room.removeObject(this);
         }
     }
 }

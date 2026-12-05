@@ -46,11 +46,6 @@ public class Statue extends GameElement implements Interactable, Tickable {
         if (!room.isInside(p)) {
             return false;
         }
-        for (GameElement e : room.getElementsAt(p)) {
-            if (!e.isTraversable()) {
-                return false;
-            }
-        }
-        return true;
+        return room.getElementsAt(p).stream().allMatch(e -> e.isTraversable());
     }
 }
