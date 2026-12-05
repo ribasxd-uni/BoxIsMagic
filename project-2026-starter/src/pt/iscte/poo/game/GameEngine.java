@@ -83,6 +83,10 @@ public class GameEngine implements Observer {
             return;
         }
         currentRoom.updateRules();
+        if (currentRoom.hasConflictingRules()) {
+            restartLevel();
+            return;
+        }
         currentRoom.settle();
         if (currentRoom == roomBefore) {
             updateStatus();
@@ -122,7 +126,7 @@ public class GameEngine implements Observer {
 
     private void loadLevel(int level) {
         try {
-            currentRoom = Room.readRoom(new File(ROOMS_DIRECTORY + "/room" + level + ".txt"));
+            currentRoom = RoomLoader.readRoom(new File(ROOMS_DIRECTORY + "/room" + level + ".txt"));
             this.level = level;
             currentRoom.updateRules();
             currentMoves = 0;
