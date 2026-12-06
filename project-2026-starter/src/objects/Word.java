@@ -24,7 +24,6 @@ public class Word extends MovableElement{
         return text;
     }
 
-    /** Devolve o tipo gramatical desta palavra. */
     public Kind getKind() {
         if (VERBS.contains(text)) {
             return Kind.VERB;

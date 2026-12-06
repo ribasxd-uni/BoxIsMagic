@@ -25,6 +25,7 @@ public class GameEngine implements Observer {
     private Room currentRoom;
     private int lastTickProcessed = 0;
     private boolean gameOver = false;
+    private final long startTime = System.currentTimeMillis();
 
     private GameEngine() {
         loadLevel(0);
@@ -143,7 +144,20 @@ public class GameEngine implements Observer {
         } else {
             gameOver = true;
             ImageGUI.getInstance().setStatusMessage("Parabens! Concluiu todos os niveis com " + moves + " movimentos!");
+            showHighScores();
         }
+    }
+
+    private void showHighScores() {
+        long seconds = (System.currentTimeMillis() - startTime) / 1000;
+        String name = ImageGUI.getInstance().showInputDialog("Highscores", "Introduza o seu nome:");
+            if (name == null || name.trim().isEmpty()) {
+                name = "Anonimo";
+            }
+        HighScores scores = new HighScores();
+        scores.add(new HighScores.Entry(name, seconds, moves));
+        scores.save();
+        ImageGUI.getInstance().showMessage("Top 10", scores.toString());
     }
 
     public Baba getPlayer() {

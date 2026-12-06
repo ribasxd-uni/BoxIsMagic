@@ -15,12 +15,12 @@ import pt.iscte.poo.utils.Point2D;
 public class RoomLoader {
 
     private static final Map<String, String> HINTS = Map.of(
-            "room0.txt", "O baba cai no buraco, talvez se fosse tapado seria mais fácil",
+            "room0.txt", "O baba cai no buraco, talvez se fosse tapado seria mais facil",
             "room1.txt", "Que caixa pesada!  Algo deve estar a impedir que a caixa se mova.",
             "room2.txt", "A bandeira despareceu! Tem que haver outro caminho",
-            "room3.txt", "Boooo, que fantasma assustador! Aquele frasco de àcido também parece perigoso.",
-            "room4.txt", "A flag está coberta por uma parede, talvez se fosse possivel escalar a parede seria mais fácil",
-            "room5.txt", "Que guarda amedrontador! Há de haver uma maneira de o parar"
+            "room3.txt", "Boooo, que fantasma assustador! Aquele frasco de acido também parece perigoso.",
+            "room4.txt", "A flag esta coberta por uma parede, talvez se fosse possivel escalar a parede seria mais facil",
+            "room5.txt", "Que guarda amedrontador! Ha de haver uma maneira de o parar"
     );
 
     private RoomLoader() {
@@ -66,7 +66,6 @@ public class RoomLoader {
         return r;
     }
 
-    /** Cria o elemento representado por um caractere do mapa e junta-o a sala. */
     private static void addMapElement(Room r, char c, Point2D pos) {
         switch (c) {
             case 'X':
@@ -86,7 +85,6 @@ public class RoomLoader {
         }
     }
 
-    /** Cria o objeto indicado pelo nome (linha "nome,x,y[,direcao]") e junta-o a sala. */
     private static void addNamedObject(Room r, String name, Point2D pos, String dir) {
         switch (name) {
             case "baba":

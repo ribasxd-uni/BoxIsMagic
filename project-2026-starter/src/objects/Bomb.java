@@ -33,7 +33,6 @@ public class Bomb extends MovableElement implements Tickable{
         }
     }
 
-
     private void explode(Room room) {
         List<Point2D> area = new ArrayList<>(getPosition().getWideNeighbourhoodPoints());
         area.add(getPosition());

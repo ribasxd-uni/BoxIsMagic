@@ -1,10 +1,10 @@
 21,15
 XXXXXXXXXXXXXXXXXXXXX
-Xg XX  X  XX gXg   gX
-X     gX g    X  Xg X
-X             X XX  X
-X      X      X     X
-Xg  XX Xg  XX   g   X
+Xg        gXg   g   X
+X     g g    X  Xg  X
+X             X     X
+X      X            X
+Xg     Xg  XX   g   X
 X g  X X    XgX    gX
 XXXXXXXXXX XXXXXXXXXX
 X  g    g     g    gX

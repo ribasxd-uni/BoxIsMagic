@@ -8,7 +8,7 @@ import pt.iscte.poo.game.Room;
 import pt.iscte.poo.utils.Direction;
 import pt.iscte.poo.utils.Point2D;
 
-public class MovableElement extends GameElement implements Movable {
+public abstract class MovableElement extends GameElement implements Movable {
 
 
     public MovableElement(Point2D position, String name, int layer) {

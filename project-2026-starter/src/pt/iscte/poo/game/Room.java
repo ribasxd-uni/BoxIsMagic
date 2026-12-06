@@ -102,7 +102,6 @@ public class Room {
     }
 
     
-    /** Devolve os elementos da sala que satisfazem o filtro. */
     public List<GameElement> getElements(Predicate<GameElement> filter) {
         return objects.stream()
                 .filter(t -> t instanceof GameElement)
@@ -115,7 +114,6 @@ public class Room {
         return getElements(e -> e.getPosition().equals(p));
     }
 
-    /** Existe algum elemento na posicao p que satisfaz o filtro? */
     public boolean hasElementAt(Point2D p, Predicate<GameElement> filter) {
         return getElementsAt(p).stream().anyMatch(filter);
     }
