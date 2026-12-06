@@ -3,8 +3,8 @@ XXXXXXXXXXXXXXXXXXXXX
 Xg        gXg   g   X
 X     g g    X  Xg  X
 X             X     X
-X      X            X
-Xg     Xg  XX   g   X
+X                   X
+Xg      g  XX   g   X
 X g  X X    XgX    gX
 XXXXXXXXXX XXXXXXXXXX
 X  g    g     g    gX
