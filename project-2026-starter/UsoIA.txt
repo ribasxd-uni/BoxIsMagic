@@ -1,0 +1,8 @@
+Declaracao de uso de Inteligencia Artificial
+
+Ferramenta: Claude (Anthropic), modelo Claude Sonnet 5.5, via claude.ai.
+
+O uso de IA neste trabalho foi com o intuito de:
+  -Interpretacao de enunciado
+  -Discussao para definir o melhor approach ao problema
+  -Revisao de codigo

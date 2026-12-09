@@ -47,7 +47,6 @@ public class HighScores {
 
     private final List<Entry> entries = new ArrayList<>();
 
-    
     public HighScores() {
         load();
     }

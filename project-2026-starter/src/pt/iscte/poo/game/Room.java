@@ -2,8 +2,8 @@ package pt.iscte.poo.game;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.function.Predicate;
-import java.util.stream.Collectors;
+import java.util.function.Predicate;  //select do professor
+import java.util.stream.Collectors;  //select do professor
 
 import objects.Baba;
 import objects.GameElement;
@@ -29,7 +29,6 @@ public class Room {
         objects = new ArrayList<>();
     }
 
-
     public String getName() {
         return roomName;
     }
@@ -50,7 +49,6 @@ public class Room {
         this.player = player;
         addObject(player);
     }
-
 
     public boolean isInside(Point2D p) {
         return p.getX() >= 0 && p.getX() < cols && p.getY() >= 0 && p.getY() < rows;
@@ -73,6 +71,7 @@ public class Room {
         player.setLizard(hasRule("baba", "is", "lizard"));
 
     }
+
     public boolean hasConflictingRules() {
         return (isBoxStop() && isBoxMove()) || (isBoxMove() && isBoxWin());
     }
@@ -80,6 +79,7 @@ public class Room {
     public void removeObject(ImageTile obj) {
         objects.remove(obj);
     }
+
     public void settle() {
         for (ImageTile t : new ArrayList<>(objects)) {
             if (t instanceof Settleable && objects.contains(t)) {
@@ -90,6 +90,7 @@ public class Room {
             }
         }
     }
+
     public void notifyPlayerMoved(Direction d) {
         for (ImageTile t : new ArrayList<>(objects)) {
             if (t instanceof PlayerMoveListener && objects.contains(t)) {
@@ -101,7 +102,6 @@ public class Room {
         }
     }
 
-    
     public List<GameElement> getElements(Predicate<GameElement> filter) {
         return objects.stream()
                 .filter(t -> t instanceof GameElement)
@@ -112,6 +112,15 @@ public class Room {
 
     public List<GameElement> getElementsAt(Point2D p) {
         return getElements(e -> e.getPosition().equals(p));
+
+//    List<GameElement> result = new ArrayList<>();
+//        for (ImageTile t : objects) {
+//          if (t instanceof GameElement && t.getPosition().equals(p)) {
+//              result.add((GameElement) t);
+//          }
+//        }
+//    }
+//    return result;
     }
 
     public boolean hasElementAt(Point2D p, Predicate<GameElement> filter) {

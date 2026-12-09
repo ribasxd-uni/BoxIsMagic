@@ -11,7 +11,6 @@ import pt.iscte.poo.utils.Point2D;
 
 public class RuleSet {
 
-    // regras ativas, no formato "sujeito verbo complemento"
     private final Set<String> rules = new HashSet<>();
 
 
